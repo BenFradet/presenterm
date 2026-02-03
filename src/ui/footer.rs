@@ -101,10 +101,12 @@ impl AsRenderOperations for FooterGenerator {
                 for (content, alignment) in [left, center, right].iter().zip(alignments) {
                     if let Some(content) = content {
                         match content {
-                            RenderedFooterContent::Line(line) =>
-                                Self::render_line(line, alignment, *height, &mut operations),
-                            RenderedFooterContent::Image(image) =>
-                                self.push_image(image, alignment, *height, &mut operations),
+                            RenderedFooterContent::Line(line) => {
+                                Self::render_line(line, alignment, *height, &mut operations)
+                            }
+                            RenderedFooterContent::Image(image) => {
+                                self.push_image(image, alignment, *height, &mut operations)
+                            }
                         };
                     }
                 }
